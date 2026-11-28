@@ -59,7 +59,7 @@ const DEFAULT_CHECKED = false
  * @cssproperty --re-input-font-family - The font of the radio button text.
  *    Defaults to `--font-sans-family`.
  * @cssproperty --re-active-scale - The scale factor to resize the radio button
- *    icon when the control is pressed.
+ *    icon when the control is pressed.  Defaults to 0.8.
  * @cssproperty --hover-shadow-color - The colour of shadow used when the
  *    button is hovered.
  *

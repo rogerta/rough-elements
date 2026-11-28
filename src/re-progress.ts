@@ -68,7 +68,8 @@ export class ProgressElement extends ProgressElementBase {
       super.renderRoughSvg(),
       html`
         <!-- The label displaying the numeric progress value when \`showvalue\`
-             is true. -->
+             is true.  Defaults to a font-size of 0.9rem and font-weight to
+             bold. -->
         <div part="label">${this.renderValue_()}</div>
       `,
     ]
@@ -137,8 +138,8 @@ export class ProgressElement extends ProgressElementBase {
         margin: 0;
         display: flex;
         align-items: center;
-        height: 0.5rem;
-        font-size: 0.5rem;
+        height: 1rem;
+        font-size: 0.9rem;
         width: fit-content;
         text-align: center;
         font-weight: bold;

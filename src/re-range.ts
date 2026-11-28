@@ -41,7 +41,7 @@ const DEFAULT_VALUE = 50
  * @cssproperty --re-range-track-color - Stroke color of the track line.
  *    Defaults to `--border-color`.
  * @cssproperty --re-active-scale - The scale factor to resize the knob icon
- *    when the control is pressed.
+ *    when the control is pressed.  Defaults to 0.8.
  */
 @customElement('re-range')
 export class RangeElement extends RangeElementBase {
