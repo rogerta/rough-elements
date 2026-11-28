@@ -64,7 +64,7 @@ export const BorderMixin = <T extends Constructor<ReElement>>(
       ...(superClass as unknown as typeof ReElement).styles,
       css`
         :host {
-          border-width: var(--re-border-width, var(--border-width));
+          border-width: var(--border-width);
         }
 
         /* Styling for the outline of shapes.  Anything that affects the stroke

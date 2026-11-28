@@ -21,6 +21,10 @@ export const RatingElementBase:
     LitElementWithStylesArray,
   )
 
+// The default of the `value` property and of the initial value captured on
+// first render must always be the same.
+const DEFAULT_VALUE = 0
+
 /**
  * Ratings collect star ratings from (or display them to) the user.  Ratings
  * can be configured with 3 to 5 stars.
@@ -30,10 +34,6 @@ export const RatingElementBase:
  *
  * @cssproperty --re-rating-color - Color of the selected rating stars. Defaults to `gold`.
  */
-// The default of the `value` property and of the initial value captured on
-// first render must always be the same.
-const DEFAULT_VALUE = 0
-
 @customElement('re-rating')
 export class RatingElement extends RatingElementBase {
   static formAssociated = true

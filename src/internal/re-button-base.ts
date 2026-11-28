@@ -174,13 +174,19 @@ export class ButtonBaseElement extends ButtonBaseElementBase {
 
       #rough {
         color: inherit;
-        transition: transform 0.2s ease;
+        transition-duration: 0.2s;
+        transition-timing-function: ease;
+        transition-property: inset, scale;
+        transform-origin: top left;
+        --re-scale-x: calc((var(--re-width) - var(--border-width) / 2) / var(--re-width));
+        --re-scale-y: calc((var(--re-height) - var(--border-width) / 2) / var(--re-height));
       }
 
       /* Button press animation */
       :host(:not([disabled]):active) #rough,
       :host(:not([disabled]).is-active) #rough {
-        transform: scale(0.95);
+        inset: calc(var(--border-width) / 4);
+        scale: var(--re-scale-x) var(--re-scale-y);
       }
 
       @media (hover: hover) {

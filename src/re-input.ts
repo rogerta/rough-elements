@@ -28,6 +28,10 @@ export const InputElementBase:
   & (new(...args: any[]) => FormControlMixinInterface)
   & typeof ReElement = BorderMixin(BackgroundMixin(FormControlMixin(ReElement)))
 
+// The default of the `value` property and of the initial value captured on
+// first render must always be the same.
+const DEFAULT_VALUE = ''
+
 /**
  * Inputs collect information from the user like text, numbers, and dates.
  * The full list of supported information types is listed in the `type`
@@ -59,10 +63,6 @@ export const InputElementBase:
  *    user. Unlike the input event, the change event is not necessarily fired
  *    for each alteration to an element's value.
  */
-// The default of the `value` property and of the initial value captured on
-// first render must always be the same.
-const DEFAULT_VALUE = ''
-
 @customElement('re-input')
 export class InputElement extends InputElementBase {
   static formAssociated = true

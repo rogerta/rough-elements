@@ -15,6 +15,10 @@ import { fire } from './internal/re-element.ts'
 import type { IconElement } from './re-icon.ts'
 import './re-icon.ts'
 
+// The default of the `checked` property and of the initial checked state
+// captured on first render must always be the same.
+const DEFAULT_CHECKED = false
+
 /**
  * Radio elements are a control that allows users to choose a single option
  * from a group of related options.  All radio buttons with the same `name`
@@ -54,6 +58,8 @@ import './re-icon.ts'
  *    Defaults to `--primary-color`.
  * @cssproperty --re-input-font-family - The font of the radio button text.
  *    Defaults to `--font-sans-family`.
+ * @cssproperty --re-active-scale - The scale factor to resize the radio button
+ *    icon when the control is pressed.
  * @cssproperty --hover-shadow-color - The colour of shadow used when the
  *    button is hovered.
  *
@@ -61,10 +67,6 @@ import './re-icon.ts'
  *    user. Unlike the input event, the change event is not necessarily fired
  *    for each alteration to an element's value.
  */
-// The default of the `checked` property and of the initial checked state
-// captured on first render must always be the same.
-const DEFAULT_CHECKED = false
-
 @customElement('re-radio')
 export class RadioElement extends ButtonBaseElement {
   static formAssociated = true
@@ -117,7 +119,7 @@ export class RadioElement extends ButtonBaseElement {
 
       :host(:not([disabled]):active) slot[name=prefix]::slotted(*),
       :host(:not([disabled]).is-active) slot[name=prefix]::slotted(*) {
-        scale: 0.9;
+        scale: var(--re-active-scale, 0.8);
       }
 
       :host([checked]) slot[name=prefix]::slotted(*) {

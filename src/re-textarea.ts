@@ -25,6 +25,10 @@ export const TextAreaElementBase:
   & (new(...args: any[]) => FormControlMixinInterface)
   & typeof ReElement = BorderMixin(BackgroundMixin(FormControlMixin(ReElement)))
 
+// The default of the `value` property and of the initial value captured on
+// first render must always be the same.
+const DEFAULT_VALUE = ''
+
 /**
  * TextAreas collect multi-line text data entered by the user.
  *
@@ -53,10 +57,6 @@ export const TextAreaElementBase:
  *    user. Unlike the input event, the change event is not necessarily fired
  *    for each alteration to an element's value.
  */
-// The default of the `value` property and of the initial value captured on
-// first render must always be the same.
-const DEFAULT_VALUE = ''
-
 @customElement('re-textarea')
 export class TextAreaElement extends TextAreaElementBase {
   static formAssociated = true

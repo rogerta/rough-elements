@@ -15,6 +15,10 @@ export const RangeElementBase:
   & (new(...args: any[]) => FormControlMixinInterface)
   & typeof ReElement = FormControlMixin(ReElement)
 
+// The default of the `value` property and of the initial value captured on
+// first render must always be the same.
+const DEFAULT_VALUE = 50
+
 /**
  * Ranges collect a numeric values from the user that falls within a specific
  * range.
@@ -36,11 +40,9 @@ export const RangeElementBase:
  *    Defaults to `--primary-color`.
  * @cssproperty --re-range-track-color - Stroke color of the track line.
  *    Defaults to `--border-color`.
+ * @cssproperty --re-active-scale - The scale factor to resize the knob icon
+ *    when the control is pressed.
  */
-// The default of the `value` property and of the initial value captured on
-// first render must always be the same.
-const DEFAULT_VALUE = 50
-
 @customElement('re-range')
 export class RangeElement extends RangeElementBase {
   static formAssociated = true
@@ -115,11 +117,11 @@ export class RangeElement extends RangeElementBase {
          * on the "#rough .circle" element being scaled. */
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 0.2s ease;
+        transition: scale 0.2s ease;
       }
       :host(:not([disabled]):active) #rough .circle,
       :host(:not([disabled]).is-active) #rough .circle {
-        transform: scale(0.85);
+        scale: var(--re-active-scale, 0.8);
       }
 
       @media (hover: hover) {

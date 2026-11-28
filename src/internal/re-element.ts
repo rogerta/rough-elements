@@ -146,6 +146,10 @@ export class ReElement extends LitElementWithStylesArray {
    * call the base class' `onResized()` and append any of its own rough
    * primitives to the returned array and return the entire set.
    *
+   * ReElement.onResized() sets the CSS properties `re-width` and `re-height`
+   * so that derived classes can use these values in CSS calc() expressions
+   * as needed.
+   *
    * This method is called when the elements is first added to the DOM tree as
    * well as when the element is resized.  Derived classes should use the
    * arguments to render the appropraite roughness.
@@ -154,10 +158,13 @@ export class ReElement extends LitElementWithStylesArray {
    * with newly returned elements.
    */
   protected onResized(
-    _width: number,
-    _height: number,
+    width: number,
+    height: number,
     _cstyles: CSSStyleDeclaration,
   ): SVGElement[] {
+    this.style.setProperty('--re-width', `${width}px`)
+    this.style.setProperty('--re-height', `${height}px`)
+
     return []
   }
 

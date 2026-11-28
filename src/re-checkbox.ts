@@ -13,6 +13,10 @@ import './re-icon.ts'
 import { ButtonBaseElement } from './internal/re-button-base.ts'
 import { fire } from './internal/re-element.ts'
 
+// The default of the `checked` property and of the initial checked state
+// captured on first render must always be the same.
+const DEFAULT_CHECKED = false
+
 /**
  * Checkboxes are toggleable controls that allows the user to make "Yes" or
  * "No" choices.  Checkboxes may be programmatically set to an indeterminate
@@ -48,6 +52,8 @@ import { fire } from './internal/re-element.ts'
  *    Defaults to `--foreground-color`.
  * @cssproperty --re-input-font-family - The font of the radio button text.
  *    Defaults to `--font-sans-family`.
+ * @cssproperty --re-active-scale - The scale factor to resize the checkbox
+ *    icon when the control is pressed.
  * @cssproperty --hover-shadow-color - The colour of shadow used when the
  *    button is hovered.
  *
@@ -57,10 +63,6 @@ import { fire } from './internal/re-element.ts'
  *    user. Unlike the input event, the change event is not necessarily fired
  *    for each alteration to an element's value.
  */
-// The default of the `checked` property and of the initial checked state
-// captured on first render must always be the same.
-const DEFAULT_CHECKED = false
-
 @customElement('re-checkbox')
 export class CheckboxElement extends ButtonBaseElement {
   static formAssociated = true
@@ -120,7 +122,7 @@ export class CheckboxElement extends ButtonBaseElement {
 
       :host(:not([disabled]):active) slot[name=prefix]::slotted(*),
       :host(:not([disabled]).is-active) slot[name=prefix]::slotted(*) {
-        scale: 0.9;
+        scale: var(--re-active-scale, 0.8);
       }
 
       :host([checked]) slot[name=prefix]::slotted(*) {
